@@ -35,6 +35,7 @@ Na primeira execução, a verificação encontrou falhas reais e elas foram corr
 |---|---|---|
 | API | Tomcat 11.0.24 (3 críticas) e Jackson 2.21.5 e 3.1.5, trazidos pelo Spring Boot 4.1.1 | Versões corrigidas fixadas por propriedades da BOM no `pom.xml` (Tomcat 11.0.27, Jackson 2.21.7 e 3.1.7), com comentário de quando remover |
 | Tela | `vite` 8.3.0 a 8.3.2 (alta, só no servidor de desenvolvimento), preso pelo `@angular/build` | `overrides` no `package.json` fixando o `vite` 8.3.4 |
+| Tela | Varredura de 21/12/2026: `vite` 8.3.4 (crítica, GHSA-p4f5-76q4-ffq7), `css-what` 8.0.0 e `semver` 7.8.5, todas em dependência de desenvolvimento | `overrides` atualizados para `vite` 8.3.7, `css-what` 8.1.0 e `semver` 7.8.6 |
 
 ## Se o sistema sair da máquina local
 
