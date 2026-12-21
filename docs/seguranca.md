@@ -37,6 +37,10 @@ Na primeira execução, a verificação encontrou falhas reais e elas foram corr
 | Tela | `vite` 8.3.0 a 8.3.2 (alta, só no servidor de desenvolvimento), preso pelo `@angular/build` | `overrides` no `package.json` fixando o `vite` 8.3.4 |
 | Tela | Varredura de 21/12/2026: `vite` 8.3.4 (crítica, GHSA-p4f5-76q4-ffq7), `css-what` 8.0.0 e `semver` 7.8.5, todas em dependência de desenvolvimento | `overrides` atualizados para `vite` 8.3.7, `css-what` 8.1.0 e `semver` 7.8.6 |
 
+Os `overrides` da tela (`vite` 8.3.7, `css-what` 8.1.0 e `semver` 7.8.6) saem quando o `@angular/build` passar a trazer versões iguais ou mais novas. Até lá, o Dependabot pode propor o próximo patch se uma falha nova aparecer e o Angular ainda prender a versão antiga.
+
+O Dependabot abre PRs semanais para Maven, npm e GitHub Actions, e também PRs de segurança quando o alerta está ligado. Se a varredura de segunda-feira falhar, o workflow `Aviso da agenda` abre uma issue com o link da execução e a fecha quando uma agenda seguinte passa.
+
 ## Se o sistema sair da máquina local
 
 Hoje ele roda num computador, com uma pessoa usando. Estes pontos passariam a ser necessários:

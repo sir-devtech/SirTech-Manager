@@ -105,7 +105,7 @@ O porquê de cada uma está em [`docs/adr`](docs/adr).
 | API | 110 testes (80 unitários e 30 de integração com PostgreSQL real). Cobertura de 90,5% das linhas, com mínimo de 88% travado no build | `./mvnw verify`, e no CI |
 | Tela | 114 testes com Vitest: as cinco páginas, os formulários, o login e a guarda de rotas | `npx ng test`, e no CI |
 | Ponta a ponta | 5 cenários no navegador (Playwright) contra o sistema inteiro, numa cópia descartável | `bash scripts/e2e.sh`, e no CI |
-| Dependências | OSV-Scanner e `npm audit` leem `pom.xml` e os `package-lock.json`. Rodam a cada push e toda segunda-feira | CI |
+| Dependências | OSV-Scanner e `npm audit` leem `pom.xml` e os `package-lock.json`. Rodam a cada push e toda segunda-feira. O Dependabot abre PRs de atualização. Se a agenda falhar, uma issue registra o link | CI |
 
 O CI tem quatro trabalhos: API, tela, dependências e ponta a ponta. O de ponta a ponta só roda depois que os outros passam.
 

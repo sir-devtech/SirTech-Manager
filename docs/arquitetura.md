@@ -101,7 +101,7 @@ O GitHub Actions roda quatro trabalhos a cada push:
 |---|---|
 | API | `./mvnw verify`: testes unitários e de integração com PostgreSQL real e o mínimo de cobertura |
 | Tela | `npm audit`, testes com Vitest e build de produção |
-| Dependências | OSV-Scanner em `pom.xml` e nos `package-lock.json` (também toda segunda-feira) |
+| Dependências | OSV-Scanner em `pom.xml` e nos `package-lock.json` (também toda segunda-feira). O Dependabot abre PRs de atualização. Se essa agenda falhar, uma issue é aberta com o link da execução |
 | Ponta a ponta | Sobe o sistema inteiro e roda os cenários do Playwright; só depois que API e tela passam |
 
 Os detalhes de cada tema estão em [segurança](seguranca.md), [testes](testes.md) e [limites e evolução](limites.md).

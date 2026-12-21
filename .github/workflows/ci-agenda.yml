@@ -1,0 +1,54 @@
+name: Aviso da agenda
+
+on:
+  workflow_run:
+    workflows: [CI]
+    types: [completed]
+
+permissions:
+  actions: read
+  contents: read
+  issues: write
+
+jobs:
+  avisar:
+    name: Issue da varredura de segunda
+    # Push e pull request já mostram o vermelho no commit. Só a agenda precisa de issue.
+    if: github.event.workflow_run.event == 'schedule'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Abre, comenta ou fecha a issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          CONCLUSAO: ${{ github.event.workflow_run.conclusion }}
+          URL: ${{ github.event.workflow_run.html_url }}
+          TITULO: CI da agenda falhou
+        run: |
+          set -euo pipefail
+
+          numero=$(gh issue list --repo "$GH_REPO" --state open --limit 100 --json number,title \
+            | python3 -c '
+          import json, os, sys
+          titulo = os.environ["TITULO"]
+          for issue in json.load(sys.stdin):
+              if issue["title"] == titulo:
+                  print(issue["number"])
+                  break
+          ')
+
+          if [ "$CONCLUSAO" = "failure" ]; then
+            corpo=$(printf '%s\n' \
+              "A varredura agendada do CI falhou." \
+              "" \
+              "Execução: $URL" \
+              "" \
+              "O \`npm audit\` e o OSV-Scanner rodam toda segunda-feira. Uma falha nova em biblioteca pode aparecer sem nenhum commit. Esta issue fica aberta até uma execução agendada voltar a passar.")
+            if [ -z "$numero" ]; then
+              gh issue create --repo "$GH_REPO" --title "$TITULO" --body "$corpo"
+            else
+              gh issue comment --repo "$GH_REPO" "$numero" --body "A agenda falhou de novo: $URL"
+            fi
+          elif [ "$CONCLUSAO" = "success" ] && [ -n "$numero" ]; then
+            gh issue close --repo "$GH_REPO" "$numero" --comment "A execução agendada voltou a passar: $URL"
+          fi
