@@ -20,7 +20,7 @@
     <properties>
         <java.version>21</java.version>
         <springdoc.version>3.1.1</springdoc.version>
-        <jacoco.version>0.8.15</jacoco.version>
+        <jacoco.version>0.8.16</jacoco.version>
 
         <!-- Correções de segurança adiantadas em relação ao Spring Boot 4.1.1 (a BOM dele ainda traz
              Tomcat 11.0.24 e Jackson 2.21.5 / 3.1.5, com falhas conhecidas, achadas pelo OSV-Scanner
