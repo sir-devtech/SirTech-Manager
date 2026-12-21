@@ -8,7 +8,8 @@
 #   estiver aberta em localhost:4200 não é tocada.
 # - O navegador roda num container da Microsoft, ligado à rede do Compose, então nada precisa
 #   estar instalado no computador além do Docker. A versão da imagem precisa ser a mesma do
-#   @playwright/test em e2e/package.json.
+#   @playwright/test em e2e/package.json. A tela é aberta em http://tela: o Chromium atual
+#   recusa HTTP no nome "web".
 # - Só a demonstração é usada: os dados são fictícios e o volume é apagado no fim (down -v).
 set -euo pipefail
 
@@ -19,7 +20,7 @@ if [ "$MODO" != "testes" ] && [ "$MODO" != "prints" ]; then
 fi
 
 PROJETO="sirtech-e2e"
-IMAGEM="mcr.microsoft.com/playwright:v1.64.1-noble"
+IMAGEM="mcr.microsoft.com/playwright:v1.66.1-noble"
 IMAGEM_FFMPEG="mwader/static-ffmpeg:7.1.1"
 RAIZ="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 # No Git Bash do Windows, o Docker precisa do caminho no estilo C:/...
@@ -57,7 +58,7 @@ if [ "$MODO" = "testes" ]; then
   mkdir -p "$RAIZ/e2e/resultados" "$RAIZ/e2e/relatorio"
   docker run --rm --ipc=host \
     --network "${PROJETO}_default" \
-    -e BASE_URL="http://web" -e CI="${CI:-}" \
+    -e BASE_URL="http://tela" -e CI="${CI:-}" \
     -v "$RAIZ/e2e:/e2e" \
     -v sirtech-e2e-node-modules:/e2e/node_modules \
     -w /e2e \
@@ -71,7 +72,7 @@ SAIDA="$RAIZ/docs/screenshots"
 mkdir -p "$SAIDA"
 docker run --rm --ipc=host \
   --network "${PROJETO}_default" \
-  -e BASE_URL="http://web" -e SAIDA="/saida" \
+  -e BASE_URL="http://tela" -e SAIDA="/saida" \
   -e LANGUAGE="pt_BR:pt" -e LC_ALL="pt_BR.UTF-8" -e LANG="pt_BR.UTF-8" \
   -v "$RAIZ/e2e:/e2e" \
   -v "$SAIDA:/saida" \

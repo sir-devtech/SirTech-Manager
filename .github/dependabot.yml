@@ -1,6 +1,5 @@
 # Atualizações semanais. O limite evita encher o repositório de PRs.
-# Os overrides da tela (vite, css-what, semver) continuam: o Dependabot pode
-# propor o próximo patch quando o Angular ainda prender a versão antiga.
+# O Angular sobe em grupo. O TypeScript 7 fica ignorado: o Angular 22 aceita só a linha 6.0.
 version: 2
 updates:
   - package-ecosystem: maven
@@ -16,6 +15,14 @@ updates:
       interval: weekly
       day: monday
     open-pull-requests-limit: 5
+    groups:
+      angular:
+        patterns:
+          - "@angular/*"
+    ignore:
+      # Angular 22 aceita só TypeScript >=6.0 <6.1.
+      - dependency-name: typescript
+        versions: [">=7.0.0"]
 
   - package-ecosystem: npm
     directory: /e2e

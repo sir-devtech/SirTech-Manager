@@ -2,7 +2,7 @@
 
 [![CI](https://github.com/sir-devtech/SirTech-Manager/actions/workflows/ci.yml/badge.svg)](https://github.com/sir-devtech/SirTech-Manager/actions/workflows/ci.yml)
 ![Java](https://img.shields.io/badge/Java-21-orange)
-![Spring Boot](https://img.shields.io/badge/Spring%20Boot-4.1-6db33f)
+![Spring Boot](https://img.shields.io/badge/Spring%20Boot-4.2-6db33f)
 ![Angular](https://img.shields.io/badge/Angular-22-dd0031)
 ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-18-336791)
 
@@ -16,7 +16,7 @@ Sistema de uso próprio, publicado com dados fictícios.
 
 **SirTech Manager** is an internal tool I built for my own small software company. It tracks clients, monthly invoices, expenses and profit. Invoices are issued on the city's website, and the app imports the XML, so nothing is typed twice.
 
-- **Stack:** Java 21, Spring Boot 4.1, PostgreSQL 18 with Flyway, Angular 22, Docker Compose.
+- **Stack:** Java 21, Spring Boot 4.2, PostgreSQL 18 with Flyway, Angular 22, Docker Compose.
 - **Worth a look:** invoice status rules live in the domain entity; idempotency is enforced by the database (partial unique index + `ON CONFLICT`); session login with BCrypt and CSRF protection.
 - **Quality:** 110 API tests on a real PostgreSQL (Testcontainers, 90.5% line coverage, minimum enforced in the build), 114 UI tests, 5 browser end-to-end scenarios with Playwright, and a CI that also scans dependencies for known vulnerabilities.
 - **Run it:** `docker compose up -d --build`, open <http://localhost:4200>, and use the demo login shown on the sign-in screen. All data is fictional.
@@ -42,7 +42,7 @@ The documentation is in Portuguese: [architecture](docs/arquitetura.md), [securi
 
 ## Stack
 
-- Java 21, Spring Boot 4.1, Maven Wrapper
+- Java 21, Spring Boot 4.2, Maven Wrapper
 - PostgreSQL 18, Flyway
 - Angular 22 com Angular Material
 - Docker Compose, GitHub Actions

@@ -47,6 +47,12 @@ services:
       - api
     ports:
       - "127.0.0.1:${WEB_PORT:-4200}:80"
+    networks:
+      default:
+        # O Chromium atual trata o nome "web" como HTTPS obrigatório (HSTS).
+        # O teste de ponta a ponta abre a tela por este apelido, em HTTP.
+        aliases:
+          - tela
 
 volumes:
   pgdata-demo:

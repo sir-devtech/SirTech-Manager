@@ -33,13 +33,14 @@ Na primeira execução, a verificação encontrou falhas reais e elas foram corr
 
 | Onde | Falha | Correção |
 |---|---|---|
-| API | Tomcat 11.0.24 (3 críticas) e Jackson 2.21.5 e 3.1.5, trazidos pelo Spring Boot 4.1.1 | Versões corrigidas fixadas por propriedades da BOM no `pom.xml` (Tomcat 11.0.27, Jackson 2.21.7 e 3.1.7), com comentário de quando remover |
+| API | Tomcat 11.0.24 (3 críticas) e Jackson 2.21.5 e 3.1.5, trazidos pelo Spring Boot 4.1.1 | Versões corrigidas fixadas por propriedades da BOM no `pom.xml` (Tomcat 11.0.27, Jackson 2.21.7 e 3.1.7) |
 | Tela | `vite` 8.3.0 a 8.3.2 (alta, só no servidor de desenvolvimento), preso pelo `@angular/build` | `overrides` no `package.json` fixando o `vite` 8.3.4 |
 | Tela | Varredura de 21/12/2026: `vite` 8.3.4 (crítica, GHSA-p4f5-76q4-ffq7), `css-what` 8.0.0 e `semver` 7.8.5, todas em dependência de desenvolvimento | `overrides` atualizados para `vite` 8.3.7, `css-what` 8.1.0 e `semver` 7.8.6 |
+| API e tela | Atualização de 21/12/2026: Spring Boot 4.2.1 e `@angular/build` 22.3.2 | A BOM do Boot já traz Tomcat 11.0.30, Jackson 2.21.9 e 3.1.9, então as propriedades saíram do `pom.xml`. O Angular já traz `vite` 8.3.8, `css-what` 8.1.0 e `semver` 7.8.6, então os `overrides` também saíram |
 
-Os `overrides` da tela (`vite` 8.3.7, `css-what` 8.1.0 e `semver` 7.8.6) saem quando o `@angular/build` passar a trazer versões iguais ou mais novas. Até lá, o Dependabot pode propor o próximo patch se uma falha nova aparecer e o Angular ainda prender a versão antiga.
+O TypeScript fica na linha 6.0: o Angular 22 aceita só `>=6.0 <6.1`. O Playwright sobe junto com a imagem Docker em `scripts/e2e.sh`. O Angular sobe em conjunto (`@angular/material` e `@angular/cdk` na mesma versão).
 
-O Dependabot abre PRs semanais para Maven, npm e GitHub Actions, e também PRs de segurança quando o alerta está ligado. Se a varredura de segunda-feira falhar, o workflow `Aviso da agenda` abre uma issue com o link da execução e a fecha quando uma agenda seguinte passa.
+O Dependabot abre PRs semanais para Maven, npm e GitHub Actions, e também PRs de segurança quando o alerta está ligado. Os pacotes `@angular/*` entram num único PR. O TypeScript 7 fica de fora enquanto o Angular 22 não o aceitar. Se a varredura de segunda-feira falhar, o workflow `Aviso da agenda` abre uma issue com o link da execução e a fecha quando uma agenda seguinte passa.
 
 ## Se o sistema sair da máquina local
 

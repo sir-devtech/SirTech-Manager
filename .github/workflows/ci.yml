@@ -14,8 +14,8 @@ jobs:
       run:
         working-directory: backend
     steps:
-      - uses: actions/checkout@v5
-      - uses: actions/setup-java@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-java@v6
         with:
           distribution: temurin
           java-version: 21
@@ -42,7 +42,7 @@ jobs:
           PY
       - name: Relatório de cobertura (HTML)
         if: always()
-        uses: actions/upload-artifact@v5
+        uses: actions/upload-artifact@v7
         with:
           name: cobertura-api
           path: backend/target/site/jacoco-merged
@@ -55,8 +55,8 @@ jobs:
       run:
         working-directory: frontend
     steps:
-      - uses: actions/checkout@v5
-      - uses: actions/setup-node@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
           node-version: 24.20.0
           cache: npm
@@ -73,7 +73,7 @@ jobs:
     name: Dependências (OSV-Scanner)
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
       # Lê o pom.xml e o package-lock.json e compara com o banco de falhas conhecidas (osv.dev).
       # Falha o build se achar alguma. Roda também por agenda: uma falha nova pode aparecer
       # semanas depois, sem nenhum commit no projeto.
@@ -87,7 +87,7 @@ jobs:
     # Só roda depois que a API e a tela passaram: não gasta minutos subindo um sistema quebrado.
     needs: [backend, frontend]
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
       # Sobe o sistema inteiro em Docker (banco, API e tela), abre um navegador de verdade, percorre
       # o fluxo principal e derruba tudo. O mesmo comando roda no computador do desenvolvedor.
       - name: Fluxo principal no navegador
@@ -95,7 +95,7 @@ jobs:
       # Em caso de falha, o vídeo e o trace mostram o que o navegador viu.
       - name: Provas da falha (vídeo, trace e relatório)
         if: failure()
-        uses: actions/upload-artifact@v5
+        uses: actions/upload-artifact@v7
         with:
           name: e2e-falha
           path: |

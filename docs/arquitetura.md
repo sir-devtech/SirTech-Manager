@@ -10,7 +10,7 @@ Navegador ──► nginx (tela Angular) ──/api──► Spring Boot (API) �
 ```
 
 - **Tela:** Angular 22 com Angular Material, servida pelo nginx. O nginx também repassa `/api` para a API, então o navegador vê uma origem só (sem CORS).
-- **API:** Java 21 e Spring Boot 4.1. Expõe REST em `/api` e documentação OpenAPI em `/swagger-ui.html`.
+- **API:** Java 21 e Spring Boot 4.2. Expõe REST em `/api` e documentação OpenAPI em `/swagger-ui.html`.
 - **Banco:** PostgreSQL 18. O schema é versionado pelo Flyway (`db/migration`); o Hibernate só valida (`ddl-auto: validate`).
 - **Empacotamento:** Docker Compose sobe os três serviços. As imagens são feitas em duas etapas: a primeira compila, a segunda leva só o resultado.
 
