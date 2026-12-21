@@ -19,7 +19,7 @@
 
     <properties>
         <java.version>21</java.version>
-        <springdoc.version>3.1.1</springdoc.version>
+        <springdoc.version>3.3.0</springdoc.version>
         <jacoco.version>0.8.15</jacoco.version>
 
         <!-- Correções de segurança adiantadas em relação ao Spring Boot 4.1.1 (a BOM dele ainda traz
