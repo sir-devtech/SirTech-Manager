@@ -42,7 +42,7 @@ jobs:
           PY
       - name: Relatório de cobertura (HTML)
         if: always()
-        uses: actions/upload-artifact@v5
+        uses: actions/upload-artifact@v7
         with:
           name: cobertura-api
           path: backend/target/site/jacoco-merged
@@ -95,7 +95,7 @@ jobs:
       # Em caso de falha, o vídeo e o trace mostram o que o navegador viu.
       - name: Provas da falha (vídeo, trace e relatório)
         if: failure()
-        uses: actions/upload-artifact@v5
+        uses: actions/upload-artifact@v7
         with:
           name: e2e-falha
           path: |
